@@ -1,66 +1,36 @@
-# 💰 FinansRehberim – Financial Budget Advisor
+# FinancialBudgetAdvisor (FinansRehberim)
 
-FinansRehberim, gelir ve giderlerinizi kolayca takip etmenizi sağlayan, **yapay zekâ destekli bütçe asistanı** içeren bir Android uygulamasıdır. Jetpack Compose ile modern bir arayüz sunar, verileri cihazda **Room** veritabanında saklar ve **Google Gemini API** ile kişisel bütçenize özel öneriler üretir.
+Gelir ve giderlerimi takip etmek için yazdığım basit bir Android uygulaması. Kotlin ve Jetpack Compose öğrenirken geliştirdim.
 
-## ✨ Özellikler
+## Neler yapabiliyor
 
-- ➕ **Gelir / Gider Ekleme:** Tutar, kategori, açıklama ve tarih bilgisiyle işlem kaydı oluşturma
-- 🗑️ **İşlem Silme:** Kayıtlı işlemleri listeden kaldırma
-- 📊 **Bakiye Özeti:** Toplam gelir, toplam gider ve net bakiyenin anlık hesaplanması
-- 🍩 **Grafikler:** Kategori bazlı gider dağılımı (halka grafik) ve gelir-gider eğrisi
-- 🤖 **Finans Asistanı:** Gemini tabanlı, bütçenize göre kısa ve Türkçe öneriler veren sohbet penceresi
-  - Spesifik yatırım tavsiyesi (hisse, kripto, döviz vb.) vermez
-  - Finans dışı soruları kibarca reddeder
-  - İnternet veya API anahtarı olmadığında **çevrimdışı yerel analiz** ile cevap üretir
-- 💾 **Yerel Depolama:** Tüm veriler cihazda Room veritabanında tutulur
+- Gelir ve gider ekleyip silebiliyorsunuz (tutar, kategori, açıklama, tarih)
+- Toplam gelir, toplam gider ve net bakiye ana ekranda gösteriliyor
+- Giderlerin kategorilere göre dağılımı ve gelir-gider grafiği var
+- Bir asistan penceresi var. Bütçeyle ilgili soru sorunca Gemini API üzerinden cevap veriyor. API anahtarı yoksa ya da internet yoksa basit bir yerel analizle cevap veriyor.
+- Veriler telefonda Room veritabanında tutuluyor
 
-## 🛠️ Kullanılan Teknolojiler
+## Kullandıklarım
 
-| Alan | Teknoloji |
-|---|---|
-| Dil | Kotlin |
-| Arayüz | Jetpack Compose, Material 3 |
-| Mimari | MVVM (ViewModel + StateFlow) |
-| Veritabanı | Room (KSP) |
-| Asenkron | Kotlin Coroutines & Flow |
-| Yapay Zekâ | Google Gemini API (REST) |
-| Min SDK | 24 (Android 7.0) |
+- Kotlin
+- Jetpack Compose (Material 3)
+- Room
+- ViewModel, StateFlow, Coroutines
+- Gemini API
 
-## 📁 Proje Yapısı
+## Çalıştırmak için
+
+1. Projeyi klonlayın ve Android Studio ile açın.
+2. Asistanın Gemini ile çalışması için `local.properties` dosyasına API anahtarınızı ekleyin:
 
 ```
-app/src/main/java/com/example/finansaltakip/
-├── MainActivity.kt              # Uygulama giriş noktası
-├── data/
-│   ├── database.kt              # Room veritabanı tanımı
-│   ├── IslemDao.kt              # Veritabanı erişim nesnesi (DAO)
-│   ├── islemKaydi.kt            # İşlem entity'si
-│   └── FinansAsistaniServisi.kt # Gemini API + yerel analiz servisi
-├── viewmodel/
-│   └── FinansViewModel.kt       # Bakiye, gelir, gider ve kategori hesaplamaları
-├── uix/
-│   ├── AnaEkran.kt              # Ana ekran
-│   ├── AsistanPenceresi.kt      # Yapay zekâ asistan penceresi
-│   └── Grafikler.kt             # Halka ve eğri grafikler
-└── ui/theme/                    # Renk, tema ve yazı tipi ayarları
+GEMINI_API_KEY=api_anahtariniz
 ```
 
-## 🚀 Kurulum
+Anahtar eklemezseniz uygulama yine çalışır, asistan sadece yerel analiz yapar.
 
-1. Depoyu klonlayın:
-   ```bash
-   git clone https://github.com/Batuhan-Ceylan/FinancialBudgetAdvisor.git
-   ```
-2. Projeyi **Android Studio** ile açın.
-3. (İsteğe bağlı) [Google AI Studio](https://aistudio.google.com/app/apikey) üzerinden bir Gemini API anahtarı alın ve proje kök dizinindeki `local.properties` dosyasına ekleyin:
-   ```properties
-   GEMINI_API_KEY=buraya_api_anahtariniz
-   ```
-   > ⚠️ `local.properties` dosyası `.gitignore` içindedir. API anahtarınızı **asla** koda yazmayın veya depoya yüklemeyin.
-   >
-   > Anahtar eklenmezse asistan, yerel (çevrimdışı) analiz moduyla çalışmaya devam eder.
-4. Gradle senkronizasyonunu tamamlayın ve uygulamayı bir emülatörde veya cihazda çalıştırın ▶️
+3. Gradle sync yapıp çalıştırın.
 
-## 👤 Geliştirici
+## Notlar
 
-**Batuhan Ceylan** – [@Batuhan-Ceylan](https://github.com/Batuhan-Ceylan)
+Asistan servisi ve grafik ekranlarını yazarken yapay zekâ araçlarından yardım aldım.

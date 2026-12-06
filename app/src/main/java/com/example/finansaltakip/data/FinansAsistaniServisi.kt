@@ -13,7 +13,6 @@ import java.net.URL
 import java.util.Locale
 
 object FinansAsistaniServisi {
-    // API anahtarı local.properties dosyasındaki GEMINI_API_KEY değerinden okunur (git'e yüklenmez).
     private val API_KEY: String = com.example.finansaltakip.BuildConfig.GEMINI_API_KEY
     private const val MODEL = "gemini-3.8-flash"
 
